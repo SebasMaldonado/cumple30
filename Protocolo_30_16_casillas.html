@@ -66,7 +66,7 @@ button{touch-action:manipulation}
 <label class="payment-field">Nombre del titular<input name="holder" type="text" autocomplete="cc-name" required></label>
 <label class="payment-field">Número de tarjeta<input name="number" type="text" inputmode="numeric" autocomplete="cc-number" maxlength="19" placeholder="0000 0000 0000 0000" pattern="[0-9 ]{12,19}" required></label>
 <div class="payment-row">
-<label class="payment-field">Vencimiento<input name="expiry" type="text" inputmode="numeric" autocomplete="cc-exp" maxlength="5" placeholder="MM/AA" pattern="(0[1-9]|1[0-2])/[0-9]{2}" required></label>
+<label class="payment-field">Vencimiento<input id="expiry" name="expiry" type="text" inputmode="numeric" autocomplete="cc-exp" maxlength="5" placeholder="MM/AA" pattern="(0[1-9]|1[0-2])/[0-9]{2}" required></label>
 <label class="payment-field">CVV<input name="cvv" type="password" inputmode="numeric" autocomplete="cc-csc" maxlength="4" placeholder="123" pattern="[0-9]{3,4}" required></label>
 </div>
 <button class="payment-submit" type="submit">Confirmar asistencia</button>
@@ -78,6 +78,7 @@ button{touch-action:manipulation}
 const SIZE=4, FULL=0xffff, START=0x056D;
 const MASKS=Array.from({length:16},(_,i)=>{let m=0;for(let j=0;j<16;j++)if(Math.abs(Math.floor(i/SIZE)-Math.floor(j/SIZE))+Math.abs(i%SIZE-j%SIZE)<=1)m|=1<<j;return m;});
 const board=document.getElementById('board'), password=document.getElementById('password'), keybox=document.getElementById('keybox'), paymentForm=document.getElementById('payment-form'), paymentStatus=document.getElementById('payment-status'), cells=[];
+const expiryInput=document.getElementById('expiry');
 const encryptedKey=[135,242,198,209,218,182];
 const key=()=>encryptedKey.map((value,index)=>{const mask=((START>>((index%4)*8))&255)^0xA7^(index*17);return String.fromCharCode(value^mask);}).join('');
 let state=START;
@@ -85,6 +86,7 @@ for(let i=0;i<16;i++){const button=document.createElement('button');button.type=
 function render(){const solved=state===FULL;for(let i=0;i<16;i++){const on=!!(state&(1<<i)),cell=cells[i];cell.classList.toggle('on',on);cell.setAttribute('aria-pressed',String(on));cell.setAttribute('aria-label','Luz '+(i+1)+', fila '+(Math.floor(i/4)+1)+', columna '+(i%4+1)+', '+(on?'encendida':'apagada'));cell.disabled=solved;}
 keybox.classList.toggle('solved',solved);password.textContent=solved?key():'——————';password.setAttribute('aria-label',solved?'Clave desbloqueada: '+key():'Clave bloqueada');paymentForm.style.display=solved?'block':'none';}
 paymentForm.addEventListener('submit',event=>{event.preventDefault();if(!paymentForm.checkValidity()){paymentForm.reportValidity();return;}paymentStatus.textContent='Gracias por estar :)';});
+expiryInput.addEventListener('input',()=>{const digits=expiryInput.value.replace(/\D/g,'').slice(0,4);expiryInput.value=digits.length>2?digits.slice(0,2)+'/'+digits.slice(2):digits;});
 render();
 })();
 </script>
