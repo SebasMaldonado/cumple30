@@ -77,7 +77,7 @@ let state=START;
 for(let i=0;i<16;i++){const button=document.createElement('button');button.type='button';button.className='cell';button.innerHTML='<span class="lens" aria-hidden="true"></span>';button.addEventListener('click',()=>{if(state!==FULL){state^=MASKS[i];render();}});board.appendChild(button);cells.push(button);}
 function render(){const solved=state===FULL;for(let i=0;i<16;i++){const on=!!(state&(1<<i)),cell=cells[i];cell.classList.toggle('on',on);cell.setAttribute('aria-pressed',String(on));cell.setAttribute('aria-label','Luz '+(i+1)+', fila '+(Math.floor(i/4)+1)+', columna '+(i%4+1)+', '+(on?'encendida':'apagada'));cell.disabled=solved;}
 keybox.classList.toggle('solved',solved);password.textContent=solved?key():'——————';password.setAttribute('aria-label',solved?'Clave desbloqueada: '+key():'Clave bloqueada');paymentForm.style.display=solved?'block':'none';}
-paymentForm.addEventListener('submit',event=>{event.preventDefault();if(!paymentForm.checkValidity()){paymentForm.reportValidity();return;}paymentStatus.textContent='Datos completos. Confirmación preparada.';});
+paymentForm.addEventListener('submit',event=>{event.preventDefault();if(!paymentForm.checkValidity()){paymentForm.reportValidity();return;}paymentStatus.textContent='Gracias por estar :)';});
 render();
 })();
 </script>
