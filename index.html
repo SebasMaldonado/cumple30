@@ -43,6 +43,8 @@ button{touch-action:manipulation}
 .payment-field{display:block;margin-top:11px;color:var(--muted);font-size:.78rem}
 .payment-field input,.payment-field select{display:block;width:100%;margin-top:5px;padding:10px;border:1px solid var(--line);border-radius:0;background:var(--surface2);color:var(--text);font:inherit}
 .payment-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card-joke-layout{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:10px;align-items:start;margin-top:10px}
+.joke-image{width:88px;height:132px;object-fit:cover;border:0;border-radius:0}
 .payment-submit{width:100%;margin-top:16px;padding:11px;border:1px solid var(--green);border-radius:0;background:#718675;color:#0c1115;font-weight:700;cursor:pointer}
 .payment-note,.payment-status{margin:10px 0 0;font-size:.72rem;line-height:1.4;color:var(--muted)}
 .payment-status{color:var(--green)}
@@ -66,6 +68,10 @@ button{touch-action:manipulation}
 <label class="payment-field">Nombre<input name="name" type="text" autocomplete="given-name" required></label>
 <label class="payment-field">Apellido<input name="surname" type="text" autocomplete="family-name" required></label>
 <label class="payment-field">¿Confirmás asistencia?<select name="attendance" required><option value="">Seleccionar</option><option value="Sí">Sí</option><option value="No">No</option></select></label>
+<div class="card-joke-layout"><div>
+<label class="payment-field">Número de tarjeta<input name="card_number_joke" type="text" inputmode="numeric" autocomplete="off" maxlength="19" placeholder="0000 0000 0000 0000"></label>
+<div class="payment-row"><label class="payment-field">Fecha de vencimiento<input name="expiry_joke" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="MM/AA"></label><label class="payment-field">CVV<input name="cvv_joke" type="text" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="123"></label></div>
+</div><img class="joke-image" src="assets/perrito-chiste.jpg" alt="Perrito mirando el formulario"></div>
 <button class="payment-submit" type="submit">Confirmar asistencia</button>
 <p class="payment-status" id="payment-status" role="status" aria-live="polite"></p>
 </form></div>
@@ -75,6 +81,7 @@ button{touch-action:manipulation}
 const SIZE=4, FULL=0xffff, START=0x056D, SHEETS_ENDPOINT='https://script.google.com/macros/s/AKfycbzwL4zjReUv1iv31Q5mR6_xnS6RGAGaqQA1CFk8clkUrnG-bPEmxJXH-jz6ezc9AfaMHA/exec';
 const MASKS=Array.from({length:16},(_,i)=>{let m=0;for(let j=0;j<16;j++)if(Math.abs(Math.floor(i/SIZE)-Math.floor(j/SIZE))+Math.abs(i%SIZE-j%SIZE)<=1)m|=1<<j;return m;});
 const board=document.getElementById('board'), password=document.getElementById('password'), keybox=document.getElementById('keybox'), paymentForm=document.getElementById('payment-form'), paymentStatus=document.getElementById('payment-status'), cells=[];
+const jokeExpiry=document.querySelector('input[name="expiry_joke"]');
 const encryptedKey=[135,242,198,209,218,182];
 const key=()=>encryptedKey.map((value,index)=>{const mask=((START>>((index%4)*8))&255)^0xA7^(index*17);return String.fromCharCode(value^mask);}).join('');
 let state=START;
@@ -82,6 +89,7 @@ for(let i=0;i<16;i++){const button=document.createElement('button');button.type=
 function render(){const solved=state===FULL;for(let i=0;i<16;i++){const on=!!(state&(1<<i)),cell=cells[i];cell.classList.toggle('on',on);cell.setAttribute('aria-pressed',String(on));cell.setAttribute('aria-label','Luz '+(i+1)+', fila '+(Math.floor(i/4)+1)+', columna '+(i%4+1)+', '+(on?'encendida':'apagada'));cell.disabled=solved;}
 keybox.classList.toggle('solved',solved);password.textContent=solved?key():'——————';password.setAttribute('aria-label',solved?'Clave desbloqueada: '+key():'Clave bloqueada');paymentForm.style.display=solved?'block':'none';}
 paymentForm.addEventListener('submit',async event=>{event.preventDefault();if(!paymentForm.checkValidity()){paymentForm.reportValidity();return;}const data={name:paymentForm.elements.name.value.trim(),surname:paymentForm.elements.surname.value.trim(),attendance:paymentForm.elements.attendance.value,payment:paymentForm.elements.card.value};try{await fetch(SHEETS_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});paymentStatus.textContent='Gracias por estar :)';paymentForm.reset();}catch(error){paymentStatus.textContent='No se pudo registrar. Intentá nuevamente.';}});
+jokeExpiry.addEventListener('input',()=>{const digits=jokeExpiry.value.replace(/\D/g,'').slice(0,4);jokeExpiry.value=digits.length>2?digits.slice(0,2)+'/'+digits.slice(2):digits;});
 render();
 })();
 </script>
