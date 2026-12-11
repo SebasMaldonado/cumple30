@@ -78,7 +78,8 @@ button{touch-action:manipulation}
 const SIZE=4, FULL=0xffff, START=0x056D;
 const MASKS=Array.from({length:16},(_,i)=>{let m=0;for(let j=0;j<16;j++)if(Math.abs(Math.floor(i/SIZE)-Math.floor(j/SIZE))+Math.abs(i%SIZE-j%SIZE)<=1)m|=1<<j;return m;});
 const board=document.getElementById('board'), password=document.getElementById('password'), keybox=document.getElementById('keybox'), paymentForm=document.getElementById('payment-form'), paymentStatus=document.getElementById('payment-status'), cells=[];
-const key=()=> 'MACETA';
+const encryptedKey=[135,242,198,209,218,182];
+const key=()=>encryptedKey.map((value,index)=>{const mask=((START>>((index%4)*8))&255)^0xA7^(index*17);return String.fromCharCode(value^mask);}).join('');
 let state=START;
 for(let i=0;i<16;i++){const button=document.createElement('button');button.type='button';button.className='cell';button.innerHTML='<span class="lens" aria-hidden="true"></span>';button.addEventListener('click',()=>{if(state!==FULL){state^=MASKS[i];render();}});board.appendChild(button);cells.push(button);}
 function render(){const solved=state===FULL;for(let i=0;i<16;i++){const on=!!(state&(1<<i)),cell=cells[i];cell.classList.toggle('on',on);cell.setAttribute('aria-pressed',String(on));cell.setAttribute('aria-label','Luz '+(i+1)+', fila '+(Math.floor(i/4)+1)+', columna '+(i%4+1)+', '+(on?'encendida':'apagada'));cell.disabled=solved;}
