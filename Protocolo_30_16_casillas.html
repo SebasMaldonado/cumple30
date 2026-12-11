@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Panel 4 × 4</title>
 <style>
-:root{color-scheme:dark;--bg:#0c1115;--surface:#141c22;--surface2:#10181d;--line:#334049;--muted:#a8b6be;--text:#edf2f3;--green:#9eb5a1;--amber:#b7a17a;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+:root{color-scheme:dark;--bg:#0d1919;--surface:#152624;--surface2:#10201f;--line:#3b514b;--muted:#a8b6ad;--text:#f0eadb;--green:#91ad8d;--amber:#c5a66f;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 *{box-sizing:border-box}
 button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button:focus-visible,a:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
@@ -15,9 +15,8 @@ button:disabled{cursor:default}
 .cell:not(:disabled):active{transform:translateY(2px);box-shadow:0 1px 0 #0a1014}
 .cell:not(:disabled):hover{border-color:#788b8c}
 .lens{width:57%;aspect-ratio:1;max-width:48px;border-radius:0;border:2px solid #111b20;background:radial-gradient(circle at 34% 27%,#556b5e 0,#2b4235 45%,#1c2b24 100%);box-shadow:0 0 0 3px #182126,inset 0 1px 5px #0007;position:relative;transition:background .2s,box-shadow .2s}
-.lens:after{content:"";width:25%;height:12%;position:absolute;top:13%;left:23%;border-radius:0;background:#ffffff18;transform:rotate(-30deg)}
+.lens:after{display:none}
 .cell.on .lens{background:radial-gradient(circle at 35% 27%,#b5c3b6 0,#91a592 30%,#708574 69%,#56695a 100%);box-shadow:0 0 0 3px #2c3a30,inset 0 0 5px #dfe7df22;border-color:#788a79}
-.cell.on .lens:after{background:#f7fff0aa}
 body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:20px 16px;background:var(--bg);color:var(--text);font-family:var(--sans)}
 main{width:min(100%,365px)}
 .board{width:100%}
