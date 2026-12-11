@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es-UY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Panel 4 × 4</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1115;--surface:#141c22;--surface2:#10181d;--line:#334049;--muted:#a8b6be;--text:#edf2f3;--green:#a7f5b6;--amber:#eac17d;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
+button:disabled{cursor:default}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;max-width:365px;margin:0 auto}
+.cell{position:relative;isolation:isolate;aspect-ratio:1;min-width:0;border:1px solid #46555d;border-radius:0;background:linear-gradient(145deg,#344149,#222d33 70%);box-shadow:0 3px 0 #0a1014,inset 0 1px 0 #ffffff16;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:4px 3px 3px;transition:transform .1s,background .2s,border-color .2s}
+.cell:not(:disabled):active{transform:translateY(2px);box-shadow:0 1px 0 #0a1014}
+.cell:not(:disabled):hover{border-color:#788b8c}
+.lens{width:57%;aspect-ratio:1;max-width:48px;border-radius:0;border:2px solid #111b20;background:radial-gradient(circle at 34% 27%,#556b5e 0,#2b4235 45%,#1c2b24 100%);box-shadow:0 0 0 3px #182126,inset 0 1px 5px #0007;position:relative;transition:background .2s,box-shadow .2s}
+.lens:after{content:"";width:25%;height:12%;position:absolute;top:13%;left:23%;border-radius:0;background:#ffffff18;transform:rotate(-30deg)}
+.cell.on .lens{background:radial-gradient(circle at 35% 27%,#d4ffdc 0,#9ff0ad 30%,#66c47c 69%,#46985a 100%);box-shadow:0 0 0 3px #243d2c,0 0 18px #79ee9366,inset 0 0 5px #f6fff466;border-color:#5cbf73}
+.cell.on .lens:after{background:#f7fff0aa}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:20px 16px;background:var(--bg);color:var(--text);font-family:var(--sans)}
+main{width:min(100%,365px)}
+.board{width:100%}
+button{touch-action:manipulation}
+.keybox{margin-top:20px;padding:12px 10px 15px;border:1px solid #354b3c;border-radius:0;background:#0a1110;text-align:center;box-shadow:inset 0 3px 12px #0007}
+.keylabel{font:10px var(--mono);letter-spacing:2px;color:var(--muted)}
+#password{display:block;min-height:1.4em;margin-top:6px;font:700 clamp(22px,7vw,34px)/1.4 var(--mono);letter-spacing:.16em;color:#82938b;overflow-wrap:anywhere}
+#payment-form{display:none;margin-top:18px;text-align:left}
+.keybox.solved #payment-form{display:block}
+.payment-title{margin:0 0 14px;font-size:1.05rem;color:var(--text)}
+.payment-methods{display:flex;gap:8px;margin-bottom:14px}
+.payment-methods label{flex:1;border:1px solid var(--line);padding:9px 7px;font-size:.78rem;text-align:center;cursor:pointer}
+.payment-methods input{accent-color:var(--green);margin-right:5px}
+.card-mark{display:inline-flex;align-items:center;justify-content:center;min-height:18px;margin-left:3px;font-weight:800;letter-spacing:.03em;vertical-align:middle}
+.visa-mark{color:#2867b2;font-style:italic}
+.mastercard-mark{position:relative;width:32px;color:transparent}
+.mastercard-mark::before,.mastercard-mark::after{content:"";position:absolute;width:16px;height:16px;border-radius:0;top:1px}
+.mastercard-mark::before{left:1px;background:#eb001b}
+.mastercard-mark::after{right:1px;background:#f79e1b}
+.amex-mark{padding:2px 4px;background:#1476b8;color:#fff;font-size:.62rem}
+.payment-field{display:block;margin-top:11px;color:var(--muted);font-size:.78rem}
+.payment-field input{display:block;width:100%;margin-top:5px;padding:10px;border:1px solid var(--line);border-radius:0;background:var(--surface2);color:var(--text);font:inherit}
+.payment-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.payment-submit{width:100%;margin-top:16px;padding:11px;border:1px solid var(--green);border-radius:0;background:var(--green);color:#0c1115;font-weight:700;cursor:pointer}
+.payment-note,.payment-status{margin:10px 0 0;font-size:.72rem;line-height:1.4;color:var(--muted)}
+.payment-status{color:var(--green)}
+.keybox.solved{border-color:#5c8b69} .keybox.solved #password{color:var(--green);user-select:all}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="board" id="board" role="group" aria-label="Tablero de luces de cuatro filas y cuatro columnas"></div>
+<div class="keybox" id="keybox"><div class="keylabel">CLAVE</div><output id="password" aria-live="polite" aria-label="Clave bloqueada">——————</output>
+<form id="payment-form" novalidate>
+<h2 class="payment-title">Confirmar asistencia</h2>
+<div class="payment-methods" role="radiogroup" aria-label="Forma de pago">
+<label><input type="radio" name="card" value="visa" checked><span class="card-mark visa-mark">VISA</span></label>
+<label><input type="radio" name="card" value="mastercard"><span class="card-mark mastercard-mark" aria-label="Mastercard">MC</span></label>
+<label><input type="radio" name="card" value="amex"><span class="card-mark amex-mark">AMEX</span></label>
+</div>
+<label class="payment-field">Nombre del titular<input name="holder" type="text" autocomplete="cc-name" required></label>
+<label class="payment-field">Número de tarjeta<input name="number" type="text" inputmode="numeric" autocomplete="cc-number" maxlength="19" placeholder="0000 0000 0000 0000" pattern="[0-9 ]{12,19}" required></label>
+<div class="payment-row">
+<label class="payment-field">Vencimiento<input name="expiry" type="text" inputmode="numeric" autocomplete="cc-exp" maxlength="5" placeholder="MM/AA" pattern="(0[1-9]|1[0-2])/[0-9]{2}" required></label>
+<label class="payment-field">CVV<input name="cvv" type="password" inputmode="numeric" autocomplete="cc-csc" maxlength="4" placeholder="123" pattern="[0-9]{3,4}" required></label>
+</div>
+<button class="payment-submit" type="submit">Confirmar</button>
+<p class="payment-status" id="payment-status" role="status" aria-live="polite"></p>
+</form></div>
+</main>
+<script>
+(()=>{'use strict';
+const SIZE=4, FULL=0xffff, START=0x056D;
+const MASKS=Array.from({length:16},(_,i)=>{let m=0;for(let j=0;j<16;j++)if(Math.abs(Math.floor(i/SIZE)-Math.floor(j/SIZE))+Math.abs(i%SIZE-j%SIZE)<=1)m|=1<<j;return m;});
+const board=document.getElementById('board'), password=document.getElementById('password'), keybox=document.getElementById('keybox'), paymentForm=document.getElementById('payment-form'), paymentStatus=document.getElementById('payment-status'), cells=[];
+const key=()=> 'MACETA';
+let state=START;
+for(let i=0;i<16;i++){const button=document.createElement('button');button.type='button';button.className='cell';button.innerHTML='<span class="lens" aria-hidden="true"></span>';button.addEventListener('click',()=>{if(state!==FULL){state^=MASKS[i];render();}});board.appendChild(button);cells.push(button);}
+function render(){const solved=state===FULL;for(let i=0;i<16;i++){const on=!!(state&(1<<i)),cell=cells[i];cell.classList.toggle('on',on);cell.setAttribute('aria-pressed',String(on));cell.setAttribute('aria-label','Luz '+(i+1)+', fila '+(Math.floor(i/4)+1)+', columna '+(i%4+1)+', '+(on?'encendida':'apagada'));cell.disabled=solved;}
+keybox.classList.toggle('solved',solved);password.textContent=solved?key():'——————';password.setAttribute('aria-label',solved?'Clave desbloqueada: '+key():'Clave bloqueada');paymentForm.style.display=solved?'block':'none';}
+paymentForm.addEventListener('submit',event=>{event.preventDefault();if(!paymentForm.checkValidity()){paymentForm.reportValidity();return;}paymentStatus.textContent='Datos completos. Confirmación preparada.';});
+render();
+})();
+</script>
+</body>
+</html>
