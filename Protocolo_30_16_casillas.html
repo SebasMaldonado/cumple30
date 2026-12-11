@@ -5,26 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Panel 4 × 4</title>
 <style>
-:root{color-scheme:dark;--bg:#0d1919;--surface:#152624;--surface2:#10201f;--line:#3b514b;--muted:#a8b6ad;--text:#f0eadb;--green:#91ad8d;--amber:#c5a66f;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+:root{color-scheme:light;--bg:#f6efe7;--surface:#f0f1e9;--surface2:#fbf6ee;--line:#2c6864;--muted:#4d7773;--text:#0f5e5b;--green:#6e9279;--amber:#c89b3c;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 *{box-sizing:border-box}
 button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button:focus-visible,a:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
 button:disabled{cursor:default}
 .board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;max-width:365px;margin:0 auto}
-.cell{position:relative;isolation:isolate;aspect-ratio:1;min-width:0;border:1px solid #46555d;border-radius:0;background:linear-gradient(145deg,#344149,#222d33 70%);box-shadow:0 3px 0 #0a1014,inset 0 1px 0 #ffffff16;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:4px 3px 3px;transition:transform .1s,background .2s,border-color .2s}
+.cell{position:relative;isolation:isolate;aspect-ratio:1;min-width:0;border:1px solid #2c6864;border-radius:0;background:linear-gradient(145deg,#3b7772,#205b59 70%);box-shadow:0 3px 0 #16433f,inset 0 1px 0 #f7efe716;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:4px 3px 3px;transition:transform .1s,background .2s,border-color .2s}
 .cell:not(:disabled):active{transform:translateY(2px);box-shadow:0 1px 0 #0a1014}
-.cell:not(:disabled):hover{border-color:#788b8c}
-.lens{width:57%;aspect-ratio:1;max-width:48px;border-radius:0;border:2px solid #111b20;background:radial-gradient(circle at 34% 27%,#556b5e 0,#2b4235 45%,#1c2b24 100%);box-shadow:0 0 0 3px #182126,inset 0 1px 5px #0007;position:relative;transition:background .2s,box-shadow .2s}
+.cell:not(:disabled):hover{border-color:#8aab91}
+.lens{width:57%;aspect-ratio:1;max-width:48px;border-radius:0;border:2px solid #163f3d;background:radial-gradient(circle at 34% 27%,#77a198 0,#3d7972 45%,#225b57 100%);box-shadow:0 0 0 3px #1b4a46,inset 0 1px 5px #071c1b;position:relative;transition:background .2s,box-shadow .2s}
 .lens:after{display:none}
-.cell.on .lens{background:radial-gradient(circle at 35% 27%,#b5c3b6 0,#91a592 30%,#708574 69%,#56695a 100%);box-shadow:0 0 0 3px #2c3a30,inset 0 0 5px #dfe7df22;border-color:#788a79}
+.cell.on .lens{background:radial-gradient(circle at 35% 27%,#b8c9a6 0,#8cae88 30%,#63886e 69%,#4b725f 100%);box-shadow:0 0 0 3px #315d52,inset 0 0 5px #e4eadb22;border-color:#7d9c78}
 body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:20px 16px;background:var(--bg);color:var(--text);font-family:var(--sans)}
 main{width:min(100%,365px)}
 .board{width:100%}
 button{touch-action:manipulation}
 .arrival-note{margin:0 0 22px;padding:0;border:0;background:transparent;color:var(--text);font-size:1.08rem;line-height:1.5;text-align:left}
-.keybox{margin-top:20px;padding:12px 10px 15px;border:1px solid #354b3c;border-radius:0;background:#0a1110;text-align:center;box-shadow:inset 0 3px 12px #0007}
+.celebration{position:relative;display:flex;justify-content:center;min-height:180px;margin:0 0 20px;overflow:visible}
+.portrait{position:relative;z-index:2;width:180px;height:180px;object-fit:cover;border:7px solid #f6efe7;box-shadow:0 7px 18px #0f5e5b33;transform:rotate(-3deg)}
+.balloon{position:absolute;z-index:1;width:86px;height:104px;object-fit:contain}
+.balloon-left{left:-12px;top:18px}
+.balloon-right{right:-8px;top:48px;transform:rotate(16deg);filter:sepia(.55) saturate(.7) hue-rotate(335deg) brightness(.92)}
+.balloon-gold{left:6px;top:94px;width:62px;height:76px;transform:rotate(-12deg);filter:sepia(1) saturate(.7) hue-rotate(350deg) brightness(.92)}
+.keybox{margin-top:20px;padding:12px 10px 15px;border:1px solid #4b7771;border-radius:0;background:#edf1e9;text-align:center;box-shadow:none}
 .keylabel{font:10px var(--mono);letter-spacing:2px;color:var(--muted)}
-#password{display:block;min-height:1.4em;margin-top:6px;font:700 clamp(22px,7vw,34px)/1.4 var(--mono);letter-spacing:.16em;color:#82938b;overflow-wrap:anywhere}
+#password{display:block;min-height:1.4em;margin-top:6px;font:700 clamp(22px,7vw,34px)/1.4 var(--mono);letter-spacing:.16em;color:var(--muted);overflow-wrap:anywhere}
 #payment-form{display:none;margin-top:18px;text-align:left}
 .keybox.solved #payment-form{display:block}
 .payment-title{margin:0 0 14px;font-size:1.05rem;color:var(--text)}
@@ -47,6 +53,7 @@ button{touch-action:manipulation}
 <body>
 <main>
 <p class="arrival-note">Cuando lleguen, tocar el botón con la campanita, esperar a ser atendido por portería, dar nombre/apellido y la clave para acceder, resolver:</p>
+<div class="celebration" aria-label="Foto y decoración de cumpleaños"><img class="balloon balloon-left" src="assets/balloon-teal.png" alt=""><img class="balloon balloon-gold" src="assets/balloon-teal.png" alt=""><img class="portrait" src="assets/sebastian-nino.jpeg" alt="Sebastián de niño"><img class="balloon balloon-right" src="assets/balloon-teal.png" alt=""></div>
 <div class="board" id="board" role="group" aria-label="Tablero de luces de cuatro filas y cuatro columnas"></div>
 <div class="keybox" id="keybox"><div class="keylabel">CLAVE</div><output id="password" aria-live="polite" aria-label="Clave bloqueada">——————</output>
 <form id="payment-form" novalidate>
